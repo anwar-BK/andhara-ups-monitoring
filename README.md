@@ -47,29 +47,49 @@ Screenshot berasal dari instalasi RC6 yang berjalan, bukan simulasi data.
 - Server baru tanpa instalasi ANDHARA UPS atau layanan NUT aktif/terkonfigurasi.
 - Wizard lokal memerlukan NUT 2.8+ dan dukungan reload/driver enumerator yang sesuai; installer dapat beralih ke mode Remote NUT jika tidak tersedia.
 
-## Cara instalasi
+## Cara Instalasi
 
-1. Unduh `install-andhara-ups-universal.sh` dari repository ini (tombol **Raw** atau **Download raw file**), atau unduh seluruh repository melalui **Code → Download ZIP**.
-2. Salin file `.sh` ke server Linux melalui SCP/WinSCP, misalnya ke `/root/` bila menggunakan root.
-3. Buka SSH, masuk ke direktori file tersebut, lalu jalankan:
+Instalasi dapat dilakukan langsung melalui terminal SSH tanpa perlu mengunduh file secara manual atau menggunakan WinSCP.
+
+### 1. Clone repository dan jalankan installer
 
 ```bash
-bash -n install-andhara-ups-universal.sh
+sudo apt update
+sudo apt install -y git
+git clone https://github.com/anwar-BK/andhara-ups-monitoring.git
+cd andhara-ups-monitoring
 sudo bash install-andhara-ups-universal.sh
 ```
 
 Jika sudah login sebagai root, perintah `sudo` tidak diperlukan.
 
-4. Pilih mode instalasi (`1` untuk Center + UPS lokal, `2` untuk Center Remote NUT), port web (default `8090`), username, password minimal 8 karakter, konfirmasi password, dan nama lokasi. Password tidak ditampilkan saat diketik. Installer memasang dependency melalui APT sebelum pengisian akun.
-5. Setelah muncul `INSTALASI BERHASIL`, buka browser:
+### 2. Konfigurasi instalasi
+
+Ikuti petunjuk installer untuk mengatur:
+
+- Mode instalasi (Center + UPS lokal atau Remote NUT).
+- Port dashboard (default: 8090).
+- Username administrator.
+- Password administrator (minimal 8 karakter).
+- Konfirmasi password.
+- Nama lokasi server.
+
+Seluruh dependency akan dipasang secara otomatis oleh installer.
+
+### 3. Akses dashboard
+
+Setelah instalasi berhasil, buka browser dan akses:
 
 ```text
 http://IP-SERVER:8090/dashboard
 ```
 
-Ganti `IP-SERVER` dan port sesuai alamat serta pilihan saat instalasi. Masuk menggunakan akun yang baru dibuat (dialog HTTP Basic Authentication).
+Ganti IP-SERVER dengan alamat IP server Anda. Jika port diubah saat instalasi, gunakan port yang dipilih.
 
-**Penting:** ini adalah full installer untuk server baru, bukan upgrade RC6 yang telah berjalan. Jangan menjalankannya pada STB produksi yang sudah memiliki aplikasi ini. Installer tidak membutuhkan direktori `/data` atau HDD tambahan.
+Login menggunakan username dan password yang telah dibuat.
+
+> **Penting:** Installer ini ditujukan untuk instalasi baru, bukan upgrade aplikasi yang sudah berjalan. Tidak memerlukan HDD tambahan atau direktori `/data`. Gunakan jaringan LAN, VPN, atau HTTPS untuk keamanan akses.
+
 
 ## Tambahkan UPS
 
